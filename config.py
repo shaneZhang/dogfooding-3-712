@@ -46,14 +46,48 @@ EVAL_CONFIG = {
     'save_confusion_matrix': os.path.join(BASE_DIR, 'results', 'confusion_matrix.png'),
 }
 
-# 类别配置
-CATEGORIES = ['政治', '科技', '体育', '娱乐', '财经']
+CATEGORIES = ['政治', '科技', '体育', '娱乐', '财经', '房产', '教育', '健康', '汽车', '军事']
 
-# 设备配置
 DEVICE_CONFIG = {
-    'use_cuda': True,  # 是否使用GPU
+    'use_cuda': True,
 }
 
+AUGMENT_CONFIG = {
+    'enable': True,
+    'synonym_replace_prob': 0.3,
+    'random_delete_prob': 0.1,
+    'random_insert_prob': 0.1,
+    'num_augmented_per_sample': 2,
+}
+
+BERT_CONFIG = {
+    'model_name': 'bert-base-chinese',
+    'max_length': 128,
+    'hidden_size': 768,
+    'num_attention_heads': 12,
+    'num_hidden_layers': 12,
+    'dropout': 0.1,
+}
+
+TRAINING_CONFIG = {
+    'early_stopping_patience': 5,
+    'early_stopping_min_delta': 0.001,
+    'lr_scheduler': 'cosine',
+    'warmup_steps': 100,
+    'gradient_accumulation_steps': 1,
+    'max_grad_norm': 1.0,
+}
+
+TENSORBOARD_CONFIG = {
+    'enable': True,
+    'log_dir': os.path.join(BASE_DIR, 'runs'),
+}
+
+INCREMENTAL_CONFIG = {
+    'enable': True,
+    'checkpoint_path': os.path.join(BASE_DIR, 'models', 'incremental_checkpoint.pth'),
+    'new_data_path': os.path.join(BASE_DIR, 'data', 'new_data.csv'),
+}
 
 def get_config():
     """获取完整配置"""
@@ -64,5 +98,10 @@ def get_config():
         'eval': EVAL_CONFIG,
         'categories': CATEGORIES,
         'device': DEVICE_CONFIG,
+        'augment': AUGMENT_CONFIG,
+        'bert': BERT_CONFIG,
+        'training': TRAINING_CONFIG,
+        'tensorboard': TENSORBOARD_CONFIG,
+        'incremental': INCREMENTAL_CONFIG,
     }
     return config
